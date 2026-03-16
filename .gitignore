@@ -1,0 +1,45 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+*.egg
+
+# Personal data — NEVER commit these
+data/credentials.json
+data/google_token.json
+data/jobs.db
+data/audit_logs/
+data/*.jsonl
+data/*.lock
+
+# Generated outputs
+daily-plans/
+job-reports/
+job-resumes/
+resume/out/
+
+# Logs
+*.log
+audit.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Claude Code
+.claude/

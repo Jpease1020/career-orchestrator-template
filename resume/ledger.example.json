@@ -1,0 +1,48 @@
+{
+  "candidate": {
+    "name": "Jane Candidate",
+    "email": "jane@example.com",
+    "phone": "555-0100",
+    "location": "Remote (US)",
+    "headline": "Product Manager building AI-enabled SaaS products",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://linkedin.com/in/janecandidate"
+      }
+    ]
+  },
+  "constraints": {
+    "do_not_claim": [
+      "People management beyond 5 direct reports",
+      "Hands-on coding in production",
+      "P&L ownership"
+    ]
+  },
+  "facts": [
+    {
+      "id": "E1",
+      "statement": "Led launch of onboarding redesign for B2B SaaS product used by 12k MAU.",
+      "impact": "Improved activation by 18% over 2 quarters.",
+      "skills": ["product strategy", "experimentation", "user research"]
+    },
+    {
+      "id": "E2",
+      "statement": "Owned roadmap for billing and subscription management.",
+      "impact": "Reduced failed payments by 22% via retry and dunning flows.",
+      "skills": ["roadmapping", "payments", "cross-functional leadership"]
+    },
+    {
+      "id": "E3",
+      "statement": "Partnered with design and engineering to ship role-based access controls.",
+      "impact": "Closed 14 enterprise security blockers.",
+      "skills": ["enterprise", "security", "stakeholder management"]
+    },
+    {
+      "id": "E4",
+      "statement": "Ran 35 customer interviews and synthesized PRD requirements.",
+      "impact": "Increased trial-to-paid conversion by 9%.",
+      "skills": ["customer discovery", "requirements", "analytics"]
+    }
+  ]
+}

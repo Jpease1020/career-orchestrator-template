@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Advisor Review Schema",
+  "description": "Output schema for the Advisor (GPT-4o) review pass.",
+  "type": "object",
+  "properties": {
+    "consensus": {
+      "type": "string",
+      "enum": ["AUTO-APPLY", "SELECTIVE", "TAILOR_HEAVILY", "REJECT", "HOLD_FOR_HUMAN_REVIEW"],
+      "description": "The final adjudicated action recommendation."
+    },
+    "disagreement_type": {
+      "type": "string",
+      "enum": [
+        "NONE",
+        "REQUIREMENT_MISMATCH",
+        "CREDIBILITY_RISK",
+        "COMP_MISMATCH",
+        "DOMAIN_MISMATCH",
+        "STACK_AVERSION",
+        "TITLE_INFLATION_RISK"
+      ],
+      "description": "Taxonomy of disagreement with the initial Builder (Claude) assessment."
+    },
+    "overrule_rationale": {
+      "type": "string",
+      "description": "Required if consensus differs from Builder's label."
+    },
+    "adjusted_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "stress_test_insights": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Advisor's specific critiques of the Builder's logic."
+    },
+    "strategic_pivot": {
+      "type": "string",
+      "description": "Advice for the human architect (e.g., 'reach out to the hiring manager via LinkedIn first')."
+    }
+  },
+  "required": ["consensus", "disagreement_type", "adjusted_score", "stress_test_insights"]
+}

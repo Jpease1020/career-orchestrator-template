@@ -1,0 +1,122 @@
+{
+  "daily_planner": {
+    "gmail_query": "is:unread -category:promotions -category:social newer_than:2d",
+    "gmail_max_results": 20,
+    "gcal_days_ahead": 1,
+    "notion_include_personal_tasks": true,
+    "notion_include_family_tasks": true,
+    "output_dir": "daily-plans"
+  },
+  "job_engine": {
+    "gmail_queries": [
+      "from:jobalerts-noreply@linkedin.com newer_than:7d",
+      "from:jobs-noreply@linkedin.com newer_than:7d",
+      "from:alert@indeed.com newer_than:7d",
+      "from:donotreply@match.indeed.com newer_than:7d",
+      "from:no-reply@indeed.com newer_than:7d",
+      "from:noreply@wellfound.com newer_than:7d",
+      "subject:(recruiter OR opportunity OR hiring OR role OR position) newer_than:7d -from:noreply@github.com"
+    ],
+    "gmail_max_results": 100,
+    "lookback_days": 7,
+    "force_hn": true,
+    "linkedin_rss_enabled": true,
+    "output_dir": "job-reports",
+    "db_path": "data/jobs.db",
+    "jobspy_searches": [
+      {
+        "site_name": ["linkedin", "indeed", "zip_recruiter", "glassdoor"],
+        "search_term": "software engineer",
+        "location": "Remote",
+        "results_wanted": 20,
+        "is_remote": true,
+        "country_indeed": "USA"
+      },
+      {
+        "site_name": ["linkedin", "indeed", "zip_recruiter", "glassdoor"],
+        "search_term": "AI engineer",
+        "location": "Remote",
+        "results_wanted": 20,
+        "is_remote": true,
+        "country_indeed": "USA"
+      },
+      {
+        "site_name": ["linkedin", "indeed", "glassdoor"],
+        "search_term": "backend engineer",
+        "location": "Remote",
+        "results_wanted": 20,
+        "is_remote": true,
+        "country_indeed": "USA"
+      }
+    ],
+    "_jobspy_searches_help": "Each entry searches job boards. Add entries for each role title you target. Set is_remote to false and change location for onsite roles.",
+    "linkedin_rss_searches": [
+      "software+engineer",
+      "AI+engineer",
+      "backend+engineer"
+    ],
+    "_linkedin_rss_searches_help": "URL-encoded search terms for LinkedIn RSS feed. Use + for spaces.",
+    "jobspy_daily_batch_size": 10,
+    "jobspy_rotation_mode": "weekday",
+    "notion_sync": {
+      "enabled": true,
+      "database_id": "YOUR_NOTION_DB_ID"
+    },
+    "_notion_sync_help": "Set database_id to your Notion Jobs database ID. Find it in the URL: notion.so/[workspace]/[DATABASE_ID]?v=...",
+    "resume_variant_urls": {},
+    "_resume_variant_urls_help": "Map resume variant keys to public URLs (e.g., Google Docs links). The resume tailor uses these. Example: {\"BACKEND_ENGINEER\": \"https://docs.google.com/...\"}",
+    "jobspy_searches_pool": [
+      {
+        "site_name": ["linkedin", "indeed", "zip_recruiter", "glassdoor"],
+        "search_term": "software engineer",
+        "location": "Remote",
+        "results_wanted": 20,
+        "is_remote": true,
+        "country_indeed": "USA"
+      },
+      {
+        "site_name": ["linkedin", "indeed", "glassdoor"],
+        "search_term": "senior software engineer",
+        "location": "Remote",
+        "results_wanted": 20,
+        "is_remote": true,
+        "country_indeed": "USA"
+      },
+      {
+        "site_name": ["linkedin", "indeed", "glassdoor"],
+        "search_term": "full stack engineer",
+        "location": "Remote",
+        "results_wanted": 20,
+        "is_remote": true,
+        "country_indeed": "USA"
+      },
+      {
+        "site_name": ["linkedin", "indeed"],
+        "search_term": "staff engineer",
+        "location": "Remote",
+        "results_wanted": 20,
+        "is_remote": true,
+        "country_indeed": "USA"
+      }
+    ],
+    "_jobspy_searches_pool_help": "Larger pool of searches rotated daily via jobspy_rotation_mode. Add all search terms you want cycled through."
+  },
+  "gig_engine": {
+    "gmail_queries": [
+      "from:noreply@upwork.com newer_than:3d"
+    ],
+    "output_dir": "gig-reports",
+    "db_path": "data/gigs.db"
+  },
+  "tracker": {
+    "enabled": true,
+    "lookback_hours": 168,
+    "confidence_threshold": 85,
+    "stale_applied_days": 7,
+    "stale_new_days": 3,
+    "stale_active_days": 5,
+    "digest_to_email": "your.email@gmail.com",
+    "digest_enabled": true
+  },
+  "_tracker_help": "The tracker monitors application status. digest_to_email receives weekly summary emails. Adjust stale_*_days to control when leads are flagged as going cold."
+}

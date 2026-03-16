@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Builder Output Schema",
+  "description": "Output schema for the initial Stage 2 LLM scoring pass (Claude).",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "enum": ["APPLY", "SELECTIVE", "SKIP", "NEEDS_REVIEW"]
+    },
+    "fit_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "confidence_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Model's internal confidence in the scoring alignment."
+    },
+    "ambiguity_flags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Reasons for uncertainty (e.g., 'missing_comp', 'vague_stack', 'title_inflation')."
+    },
+    "hard_gates_triggered": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "comp_fit": { "type": "string" },
+    "role_fit": { "type": "string" },
+    "tech_fit": { "type": "string" },
+    "risks": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "best_angles": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "3-5 key points for outreach/resumes."
+    },
+    "reasoning": { "type": "string" }
+  },
+  "required": ["label", "fit_score", "confidence_score", "ambiguity_flags", "reasoning"]
+}

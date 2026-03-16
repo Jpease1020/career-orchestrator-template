@@ -1,0 +1,31 @@
+# LLM APIs
+anthropic>=0.26.0
+openai>=1.30.0
+
+# Google APIs
+google-auth>=2.29.0
+google-auth-oauthlib>=1.2.0
+google-auth-httplib2>=0.2.0
+google-api-python-client>=2.130.0
+
+# Notion
+notion-client>=2.2.0
+
+# RSS / Feed parsing (LinkedIn RSS, no auth needed)
+feedparser>=6.0.0
+
+# Config / env
+python-dotenv>=1.0.0
+PyYAML>=6.0.0
+
+# Schemas / validation
+pydantic>=2.0.0
+
+# Utilities
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+python-docx>=1.1.0
+
+# JobSpy — install separately from GitHub:
+# pip install git+https://github.com/speedyapply/JobSpy
+# Do NOT use PyPI "jobspy" — that is a different unrelated package

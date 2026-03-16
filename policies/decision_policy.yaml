@@ -1,0 +1,92 @@
+# Career-Orchestrator Decision Policy
+# ====================================
+#
+# This file defines the rules and thresholds the AI scoring pipeline uses
+# to evaluate, classify, and route job leads. It is the "source of truth"
+# for automated decisions — change this file to change how the engine behaves.
+#
+# All values here are version-controlled so you can audit why the engine
+# made a particular recommendation at any point in time.
+
+global_thresholds:
+  # ---- Score Bands ----
+  # After the AI scores a job (0-100), these thresholds determine the action:
+  #
+  #   score >= apply_score     --> "APPLY" (strong fit, apply immediately)
+  #   score >= selective_score --> "SELECTIVE" (decent fit, review manually)
+  #   score >= skip_score      --> "MAYBE" (borderline, low priority)
+  #   score < skip_score       --> "SKIP" (poor fit, auto-skip)
+  #
+  # Raise apply_score to be more selective; lower it to cast a wider net.
+  apply_score: 75
+  selective_score: 50
+  skip_score: 40
+
+  # ---- Compensation Floors ----
+  # Roles with compensation below these floors are auto-skipped.
+  # Set these to your minimum acceptable compensation.
+  # salary_floor is annual base salary in USD.
+  # hourly_floor is for contract/freelance roles.
+  salary_floor: 120000
+  hourly_floor: 60
+
+escalation_criteria:
+  # ---- Advisor Layer Triggers ----
+  # The engine has two stages: a "Builder" (primary scorer) and an
+  # "Advisor" (secondary review by a different model). The advisor
+  # is only called when one of these conditions is met, to save cost.
+
+  high_value_role:
+    # Trigger advisor review for roles that score high AND pay well.
+    # These are your "don't miss" opportunities worth a second opinion.
+    fit_score_min: 80
+    salary_min: 150000
+    description: "Trigger review for any high-paying, high-fit role."
+
+  uncertainty_thresholds:
+    # Trigger advisor review when the primary scorer is unsure.
+    # confidence_score_max: if the scorer's self-reported confidence
+    #   is below this value, escalate for a second opinion.
+    # ambiguity_count_min: if the scorer flags this many ambiguities
+    #   in the job description, escalate.
+    confidence_score_max: 70
+    ambiguity_count_min: 2
+    description: "Trigger review if the primary scorer is uncertain or sees multiple ambiguities."
+
+  # Common ambiguity flags the scorer can raise.
+  # Add or remove flags based on what matters to your search.
+  ambiguity_flags_trigger:
+    - "title_inflation"        # Title sounds senior but duties are junior
+    - "vague_stack"            # Tech stack is unclear or not specified
+    - "compensation_mismatch"  # Comp range seems misaligned with seniority
+    - "remote_uncertainty"     # Unclear whether truly remote or hybrid
+
+# ---- Role Priority Stack ----
+# Ordered list of role categories from most to least desirable.
+# The scorer uses this to boost roles that match your top preferences.
+# Put your dream role category first.
+priority_stack:
+  - "Software Engineer"
+  - "Senior Software Engineer"
+  - "Staff Engineer"
+  - "Engineering Manager"
+
+# ---- Aversion List ----
+# Role categories or keywords that should be penalized during scoring.
+# These are not hard-skips (see hard_gates below), but they reduce
+# the fit score when detected.
+aversion_list:
+  - "Legacy Migration"
+  - "Heavy Ad-Tech"
+  - "Clearance-Required (Defense)"
+  - "Pure Marketing/Growth"
+
+# ---- Hard Gates ----
+# These are non-negotiable. If any of these conditions are detected,
+# the role is immediately classified as "SKIP" regardless of score.
+# Values: "SKIP" to auto-reject, remove the line to disable the gate.
+hard_gates:
+  clearance_required: "SKIP"    # Security clearance required
+  junior_role: "SKIP"           # Entry-level or junior title
+  heavy_travel: "SKIP"          # >25% travel requirement
+  comp_below_floor: "SKIP"      # Compensation below salary_floor/hourly_floor
