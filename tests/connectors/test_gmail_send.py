@@ -14,7 +14,7 @@ def test_send_email_builds_correct_mime():
     with patch("packages.connectors.gmail._get_service", return_value=mock_service):
         from packages.connectors.gmail import send_email
         result = send_email(
-            to="justin@example.com",
+            to="user@example.com",
             subject="Test Subject",
             html_body="<p>Hello</p>",
         )
@@ -26,7 +26,7 @@ def test_send_email_builds_correct_mime():
     # raw must be valid base64url-encoded bytes
     decoded = base64.urlsafe_b64decode(raw + "==")
     assert b"Subject: Test Subject" in decoded
-    assert b"justin@example.com" in decoded
+    assert b"user@example.com" in decoded
 
 
 def test_send_email_returns_false_on_error():

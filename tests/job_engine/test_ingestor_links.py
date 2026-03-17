@@ -6,7 +6,7 @@ from apps.job_engine.ingestor import _extract_apply_url
 def test_extract_apply_url_prefers_indeed_click_link():
     subject = "Senior AI Full Stack Engineer at AmeriSave Mortgage Corp."
     body = """
-Hi Justin,
+Hi there,
 Apply now:
 https://www.indeed.com/pagead/clk/dl?from=jobi2a_multijob-en-US_email&jrtk=abc
 Terms:

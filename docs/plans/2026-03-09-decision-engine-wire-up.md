@@ -113,7 +113,7 @@ def test_builder_output_rejects_invalid_label():
 **Step 2: Run tests to confirm they fail**
 
 ```bash
-cd /Users/justinpease/workspace/career-orchestrator
+cd /path/to/career-orchestrator
 python -m pytest tests/schemas/test_schemas.py -v
 ```
 

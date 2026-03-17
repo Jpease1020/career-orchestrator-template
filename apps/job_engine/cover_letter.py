@@ -36,7 +36,7 @@ Paragraph 3 — Why them: Connect the candidate's current direction (building LL
 applied AI workflows) to where this company is going. Show you understand their technical bet.
 
 Paragraph 4 — Close: Confident. Offer to discuss specific technical details. No generic fluff. \
-Sign off as Justin.
+Sign off with the candidate's name from the profile.
 
 Rules:
 - Draw ONLY from the provided candidate profile — never fabricate experience or credentials

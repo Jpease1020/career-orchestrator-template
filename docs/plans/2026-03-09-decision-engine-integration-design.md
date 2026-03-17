@@ -266,7 +266,7 @@ career-orchestrator/
 ## Phase 2 Preview (post-job-search)
 
 Extract `services/` and `packages/schemas/` into a standalone FastAPI app at
-`/Users/justinpease/workspace/intelligence-orchestrator` (Python rewrite).
+`/path/to/career-orchestrator` (Python rewrite).
 
 ```
 POST /evaluate           # runs full builder+advisor pipeline

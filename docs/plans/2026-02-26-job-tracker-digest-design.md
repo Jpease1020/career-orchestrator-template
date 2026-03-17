@@ -6,10 +6,10 @@
 
 ## Goal
 
-Use Gmail to automatically track job application progress and generate a daily digest so Justin always knows where every job stands and never forgets to respond to anyone.
+Use Gmail to automatically track job application progress and generate a daily digest so you always knows where every job stands and never forgets to respond to anyone.
 
 **Two outputs per engine run:**
-1. **Daily digest email** sent to Justin's own Gmail — five sections ordered by urgency
+1. **Daily digest email** sent to your own Gmail — five sections ordered by urgency
 2. **macOS notification** (banner also syncs to iPhone + Apple Watch via iCloud)
 
 **Bonus:** Notion `Status` field auto-advances when Gmail classification is confident enough.
@@ -172,13 +172,13 @@ All thresholds configurable in `config.json`.
 }
 ```
 
-`digest_to_email` — set to Justin's Gmail address. Defaults to empty (digest skipped) until configured.
+`digest_to_email` — set to your Gmail address. Defaults to empty (digest skipped) until configured.
 
 ### Gmail scope change
 Current: `gmail.readonly`
 New: `gmail.readonly` + `gmail.send`
 
-Since Gmail OAuth is not yet configured, Justin authorizes once with both scopes. If already authorized (token exists), delete `data/google_token.json` and re-run to re-authorize with expanded scopes.
+Since Gmail OAuth is not yet configured, the user authorizes once with both scopes. If already authorized (token exists), delete `data/google_token.json` and re-run to re-authorize with expanded scopes.
 
 ---
 

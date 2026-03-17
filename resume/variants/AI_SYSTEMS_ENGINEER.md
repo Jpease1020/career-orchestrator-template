@@ -1,6 +1,6 @@
-# Justin Pease
-Charlotte, NC | (203) 994-5439 | justinpease2@gmail.com
-LinkedIn: linkedin.com/in/justin-pease-5b2a6324 | GitHub: github.com/Jpease1020
+# Your Name
+Your City, ST | (555) 555-0100 | your.email@example.com
+LinkedIn: linkedin.com/in/your-profile | GitHub: github.com/your-username
 
 ## HEADLINE
 AI Systems Engineer | LLM Orchestration, Reliability, and Human-in-the-Loop Design

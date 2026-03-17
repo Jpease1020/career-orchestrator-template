@@ -7,7 +7,7 @@ PHONE_SCREEN_EMAIL = {
     "id": "e1",
     "sender": "hr@acme.com",
     "subject": "Next steps — your application",
-    "body": "Hi Justin, we'd love to schedule a 30-minute call with our hiring manager.",
+    "body": "Hi there, we'd love to schedule a 30-minute call with our hiring manager.",
     "snippet": "we'd love to schedule a 30-minute call",
 }
 

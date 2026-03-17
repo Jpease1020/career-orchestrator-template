@@ -83,12 +83,12 @@ def test_run_digest_sends_email_when_configured():
          patch("apps.job_engine.digest.send_email") as mock_send, \
          patch("apps.job_engine.digest.get_tracked_jobs", return_value=[]):
         mock_config.tracker_digest_enabled = True
-        mock_config.tracker_digest_to_email = "justin@example.com"
+        mock_config.tracker_digest_to_email = "user@example.com"
         run_digest(tracking, new_jobs=[])
 
     mock_send.assert_called_once()
     args = mock_send.call_args[0]
-    assert args[0] == "justin@example.com"
+    assert args[0] == "user@example.com"
     assert "Job Search Digest" in args[1]
 
 

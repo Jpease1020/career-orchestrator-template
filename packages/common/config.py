@@ -37,7 +37,7 @@ def _load_policy_yaml() -> dict:
     if not path.exists():
         return {
             "global_thresholds": {
-                "salary_floor": 150000,
+                "salary_floor": 120000,
                 "apply_score": 80,
                 "selective_score": 50,
                 "skip_score": 40,
@@ -99,6 +99,7 @@ class Config:
     gig_engine: dict = _cfg.get("gig_engine", {})
     tracker: dict = _cfg.get("tracker", {})
     policy: dict = _load_policy_yaml()
+    learning: dict = _cfg.get("learning", {})
 
     @property
     def tracker_enabled(self) -> bool:
@@ -131,6 +132,14 @@ class Config:
     @property
     def tracker_digest_enabled(self) -> bool:
         return bool(self.tracker.get("digest_enabled", True))
+
+    @property
+    def learning_digest_enabled(self) -> bool:
+        return bool(self.learning.get("digest_enabled", True))
+
+    @property
+    def learning_digest_to_email(self) -> str:
+        return self.learning.get("digest_to_email", self.tracker_digest_to_email)
 
     # Logging
     log_level: str = os.getenv("LOG_LEVEL", "INFO")

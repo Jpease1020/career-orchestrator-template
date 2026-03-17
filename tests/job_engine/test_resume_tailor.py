@@ -48,7 +48,7 @@ def test_auto_tailor_dry_run_persists_metadata(tmp_db, tmp_path):
 
     resume_path = tmp_path / "RESUME.md"
     resume_path.write_text(
-        "# Justin Pease\n\n## EXPERIENCE\n- Built workflow automation for customer ops\n",
+        "# Your Name\n\n## EXPERIENCE\n- Built workflow automation for customer ops\n",
         encoding="utf-8",
     )
     out_root = tmp_path / "resume-out"
@@ -85,7 +85,7 @@ def test_verification_issues_block_resume(tmp_db, tmp_path):
 
     resume_path = tmp_path / "RESUME.md"
     resume_path.write_text(
-        "# Justin Pease\n\n## EXPERIENCE\n- Delivered LLM-powered support tooling\n",
+        "# Your Name\n\n## EXPERIENCE\n- Delivered LLM-powered support tooling\n",
         encoding="utf-8",
     )
     out_root = tmp_path / "resume-out"

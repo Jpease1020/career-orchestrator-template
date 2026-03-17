@@ -54,6 +54,20 @@ _EXEC_TITLE = re.compile(
     r"|General\s+Manager",
     re.IGNORECASE,
 )
+_RESEARCH_TRAINING_TITLE = re.compile(
+    r"\b(research scientist|ML research|deep learning research"
+    r"|computer vision engineer|CV engineer"
+    r"|GPU infrastructure|training engineer"
+    r"|distributed training|model training engineer)\b",
+    re.IGNORECASE,
+)
+_HARD_NEGATIVE_DESCRIPTION = re.compile(
+    r"\b(PhD required|PhD preferred|publications required"
+    r"|CUDA programming|GPU cluster management"
+    r"|model training pipelines?|distributed training"
+    r"|feature engineering.{0,20}primary)\b",
+    re.IGNORECASE,
+)
 
 # Strong AI/LLM signal in job title
 _AI_SIGNAL_IN_TITLE = re.compile(
@@ -65,7 +79,7 @@ _AI_SIGNAL_IN_TITLE = re.compile(
     re.IGNORECASE,
 )
 
-SALARY_HARD_FLOOR = config.policy.get("global_thresholds", {}).get("salary_floor", 150_000)
+SALARY_HARD_FLOOR = config.policy.get("global_thresholds", {}).get("salary_floor", 120_000)
 
 def _check_hard_gates(job: dict) -> dict | None:
     """Stage 1: Heuristic checks."""
@@ -99,6 +113,8 @@ def _check_hard_gates(job: dict) -> dict | None:
     if _STACK_MISMATCH.search(text): triggered.append("primary_stack_mismatch")
     if _HEAVY_TRAVEL.search(text): triggered.append("heavy_travel")
     if _EXEC_TITLE.search(job.get("title", "")): triggered.append("exec_title")
+    if _RESEARCH_TRAINING_TITLE.search(job.get("title", "")): triggered.append("research_training_role")
+    if _HARD_NEGATIVE_DESCRIPTION.search(text): triggered.append("research_training_description")
 
     salary_max = job.get("salary_max")
     if salary_max and salary_max < SALARY_HARD_FLOOR:
@@ -124,6 +140,8 @@ Return ONLY a valid JSON object with this EXACT schema:
   "proposed_label": "APPLY" | "SELECTIVE" | "SKIP" | "NEEDS_REVIEW",
   "fit_score": 0-100,
   "confidence_score": 0-100,
+  "trajectory_score": 0-100,
+  "role_tier": "tier_1_primary" | "tier_2_strong" | "tier_3_opportunistic" | "downrank" | "untiered",
   "ambiguity_flags": ["title_inflation", "vague_stack", "compensation_mismatch", "remote_uncertainty"],
   "matched_requirements": ["requirement the candidate clearly meets"],
   "missing_requirements": ["requirement the candidate lacks or is uncertain about"],
@@ -131,6 +149,7 @@ Return ONLY a valid JSON object with this EXACT schema:
   "comp_fit": "1-2 sentences on compensation alignment.",
   "role_fit": "1-2 sentences on role scope fit.",
   "tech_fit": "1-2 sentences on stack/tech alignment.",
+  "trajectory_fit": "1-2 sentences on whether this role moves the candidate toward AI systems architecture / $200-300k roles within 12 months.",
   "risks": ["Risk 1"],
   "best_angles": ["Angle 1"],
   "rationale": "2-3 sentence comprehensive summary of fit.",
@@ -138,6 +157,30 @@ Return ONLY a valid JSON object with this EXACT schema:
 }
 
 Note: use 'proposed_label' (not 'label') and 'rationale' (not 'reasoning').
+
+SCORING RULES:
+
+Role Tier System (from decision_policy.yaml role_tiers):
+- Tier 1 (primary): AI Systems, Applied AI, AI Solutions, AI Product, AI Integration, AI Platform, Senior/Staff SWE with AI focus. Apply tier boost.
+- Tier 2 (strong): Senior/Staff Full Stack, Senior/Staff SWE (no AI in title but AI in description), Platform Engineer, Solutions Engineer, Product Engineer. Moderate boost.
+- Tier 3 (opportunistic): GenAI Engineer, ML Engineer (LLM-focused), Technical Product Engineer. No boost — apply only if description strongly matches.
+- Downrank: ML Research, Research Scientist, Data Scientist, CV Engineer, Deep Learning Engineer, MLOps Infra, GPU Infra, Training Engineer. Heavy penalty.
+
+Scoring Signals (scan the job description):
+- POSITIVE (strong): LLM, RAG, agentic, AI workflows, AI products, AI integrations, evaluation, guardrails, human-in-the-loop, orchestration, applied AI, developer tooling, internal platform, model routing
+- POSITIVE (moderate): vector database, embeddings, prompt engineering, LangChain, tool calling, function calling, model serving
+- NEGATIVE (hard): train models, model training, distributed training, CUDA, GPU cluster, feature engineering, training pipelines
+- NEGATIVE (soft): PyTorch, TensorFlow, research scientist, computer vision, NLP researcher, MLOps infrastructure
+
+Important: Do NOT auto-reject every "ML Engineer" posting. If the description emphasizes LLM application, RAG, agents, or AI product work, score it positively despite the title.
+
+Score Bands for proposed_label:
+- 80+ = APPLY (strong apply, high confidence)
+- 70-79 = APPLY (but note "review_band: true" in rationale — borderline, worth manual check)
+- 50-69 = SELECTIVE
+- below 50 = SKIP
+
+trajectory_score: Rate 0-100 how well this role positions the candidate for AI systems architecture / staff-level AI integration roles paying $200-300k within 12 months. Consider: Will they work with LLMs in production? Will they gain architecture/leadership scope? Is the company/domain growing?
 
 Confidence Score Guidance:
 - 90-100: JD is extremely detailed, salary is clear, and tech stack is explicit.

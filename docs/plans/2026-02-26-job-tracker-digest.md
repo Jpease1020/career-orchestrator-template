@@ -44,7 +44,7 @@ def test_send_email_builds_correct_mime():
     with patch("packages.connectors.gmail._get_service", return_value=mock_service):
         from packages.connectors.gmail import send_email
         result = send_email(
-            to="justin@example.com",
+            to="user@example.com",
             subject="Test Subject",
             html_body="<p>Hello</p>",
         )
@@ -56,7 +56,7 @@ def test_send_email_builds_correct_mime():
     # raw must be valid base64url-encoded bytes
     decoded = base64.urlsafe_b64decode(raw + "==")
     assert b"Subject: Test Subject" in decoded
-    assert b"justin@example.com" in decoded
+    assert b"user@example.com" in decoded
 
 
 def test_send_email_returns_false_on_error():
@@ -70,7 +70,7 @@ def test_send_email_returns_false_on_error():
 **Step 2: Run test to confirm it fails**
 
 ```bash
-cd /Users/justinpease/workspace/life-os
+cd /path/to/career-orchestrator
 .venv/bin/pytest tests/connectors/test_gmail_send.py -v
 ```
 
@@ -655,7 +655,7 @@ PHONE_SCREEN_EMAIL = {
     "id": "e1",
     "sender": "hr@acme.com",
     "subject": "Next steps — your application",
-    "body": "Hi Justin, we'd love to schedule a 30-minute call with our hiring manager.",
+    "body": "Hi there, we'd love to schedule a 30-minute call with our hiring manager.",
     "snippet": "we'd love to schedule a 30-minute call",
 }
 
@@ -1255,12 +1255,12 @@ def test_run_digest_sends_email_when_configured():
          patch("apps.job_engine.digest.send_email") as mock_send, \
          patch("apps.job_engine.digest.get_tracked_jobs", return_value=[]):
         mock_config.tracker_digest_enabled = True
-        mock_config.tracker_digest_to_email = "justin@example.com"
+        mock_config.tracker_digest_to_email = "user@example.com"
         run_digest(tracking, new_jobs=[])
 
     mock_send.assert_called_once()
     args = mock_send.call_args[0]
-    assert args[0] == "justin@example.com"
+    assert args[0] == "user@example.com"
     assert "Job Search Digest" in args[1]
 
 
